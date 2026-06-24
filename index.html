@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Divyanshu (Divyan) Dhavale — Portfolio</title>
 
-  <!-- Clean fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -19,10 +18,9 @@
       --text: #eef2ff;
       --muted: rgba(238,242,255,.70);
       --muted2: rgba(238,242,255,.55);
-      /* Sunset + teal */
-      --a:#ff6b6b;   /* coral */
-      --b:#ffb86b;   /* warm amber */
-      --c:#2de2e6;   /* teal */
+      --a:#ff6b6b;
+      --b:#ffb86b;
+      --c:#2de2e6;
       --shadow: 0 18px 55px rgba(0,0,0,.45);
       --r: 18px;
     }
@@ -169,11 +167,24 @@
     .skills{ display:flex; flex-wrap:wrap; gap:10px; padding: 16px; }
     .skill{ padding: 9px 11px; border-radius: 999px; border:1px solid rgba(255,255,255,.10); background: rgba(255,255,255,.04); font-size: 13px; color: rgba(238,242,255,.85); }
 
+    .skill-group{ margin-bottom: 14px; }
+    .skill-label{ font-size: 11px; color: var(--muted2); text-transform: uppercase; letter-spacing: .8px; margin: 0 0 8px 2px; }
+
     footer{
       margin-top: 26px;
       color: var(--muted2);
       font-size: 12px;
       display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+    }
+
+    .badge{
+      display:inline-block;
+      font-size: 11px; padding: 4px 9px; border-radius: 999px;
+      background: linear-gradient(135deg, rgba(255,107,107,.25), rgba(45,226,230,.20));
+      border: 1px solid rgba(255,107,107,.30);
+      color: var(--muted);
+      margin-left: 8px;
+      vertical-align: middle;
     }
   </style>
 </head>
@@ -185,6 +196,7 @@
       <a href="#projects">Projects</a>
       <a href="#experience">Experience</a>
       <a href="#skills">Skills</a>
+      <a href="#volunteering">Volunteering</a>
       <a href="#contact">Contact</a>
     </div>
   </div>
@@ -193,7 +205,7 @@
     <div class="card hero">
       <h1>Divyanshu (Divyan) Dhavale</h1>
       <p class="sub">
-        Virginia Tech Computer Science (May 2026). I build polished full-stack apps and AI automation tools—clean UI, real impact.
+        Virginia Tech Computer Science graduate (May 2026). I build full-stack apps and AI-powered tools — clean architecture, real-world impact. Recently built an AI grant-matching platform for nonprofits using the Claude API.
       </p>
 
       <div class="row">
@@ -204,16 +216,33 @@
       </div>
 
       <div class="chips">
-        <span class="chip">📍 Blacksburg, VA</span>
-        <span class="chip">🏅 Dean’s List: Fall 2023</span>
-        <span class="chip">GPA: 3.2 Major</span>
+        <span class="chip">📍 Irving, TX</span>
+        <span class="chip">🏅 Dean's List: Fall 2023</span>
+        <span class="chip">GPA: 3.24 Major</span>
         <span class="chip">+1 (571) 519-3760</span>
       </div>
     </div>
 
+    <!-- PROJECTS -->
     <section id="projects">
       <h2 class="title"><span class="bar"></span>Projects</h2>
       <div class="grid">
+
+        <article class="card item" style="grid-column: span 12;">
+          <h3>Grant Finder – AI-Powered Grant Matching Platform <span class="badge">Featured</span></h3>
+          <div class="meta">Jun 2026 • React.js • Node.js • Express.js • Claude API • REST APIs</div>
+          <div class="tags">
+            <span class="tag">React.js</span><span class="tag">Node.js</span><span class="tag">Express.js</span><span class="tag">Claude API</span><span class="tag">REST APIs</span>
+          </div>
+          <ul>
+            <li>Built a full-stack AI-powered web app that matches small nonprofits to best-fit grant opportunities by analyzing org profiles against eligibility criteria — replacing manual keyword research with Claude-powered reasoning and fit scoring across a curated multi-source grant dataset.</li>
+            <li>Engineered a structured prompt pipeline returning per-grant fit scores (1–10), tailored reasoning, and AI-drafted letter-of-inquiry openings as parsed JSON, with markdown-fence handling and error recovery for reliable structured output.</li>
+          </ul>
+          <div class="row" style="margin-top:12px;">
+            <a class="btn primary" href="https://github.com/skdivyan177/GrantFinder-for-NonProfits" target="_blank" rel="noreferrer">GitHub Repo</a>
+          </div>
+        </article>
+
         <article class="card item">
           <h3>Marriott Social Media Hub</h3>
           <div class="meta">Marriott CodeFest • Oct 2025</div>
@@ -221,13 +250,11 @@
             <span class="tag">React + Vite</span><span class="tag">TypeScript</span><span class="tag">Tailwind</span><span class="tag">MongoDB</span>
           </div>
           <ul>
-            <li>Built a social media-style web app with profiles, a card feed, and engagement metrics (likes/comments/follows).</li>
-            <li>Instagram-like UX turns reviews into shareable travel moments; presented to Marriott stakeholders.</li>
+            <li>Built a social media-style web app with profiles, a card feed, and real-time engagement metrics (likes, comments, follows); presented to Marriott stakeholders.</li>
+            <li>Instagram-style UX turns hotel reviews into shareable travel stories, strengthening brand loyalty and helping travelers make informed booking decisions.</li>
           </ul>
           <div class="row" style="margin-top:12px;">
-            <!-- Replace # with real links -->
-            <a class="btn" href="#" target="_blank" rel="noreferrer">Repo</a>
-            <a class="btn" href="#" target="_blank" rel="noreferrer">Demo</a>
+            <a class="btn" href="https://github.com/skdivyan177/marriott-moments-hub" target="_blank" rel="noreferrer">GitHub Repo</a>
           </div>
         </article>
 
@@ -238,12 +265,41 @@
             <span class="tag">React</span><span class="tag">Node/Express</span><span class="tag">MongoDB</span><span class="tag">Google Maps API</span>
           </div>
           <ul>
-            <li>MERN hiking safety app combining official trail data + crowdsourced hazard reports with live map visualization.</li>
-            <li>Built hazard submission/storage/retrieval pipeline + user-tested UI grounded in HCI methods.</li>
+            <li>Architected a full-stack crowdsourced trail safety platform ingesting multi-source hazard reports, with Node.js/MongoDB pipelines supporting interactive Google Maps overlays across multiple test routes.</li>
+            <li>Led end-to-end delivery from HCI user research and wireframing through a deployed MERN app, presenting to a faculty evaluation panel.</li>
           </ul>
           <div class="row" style="margin-top:12px;">
-            <a class="btn" href="#" target="_blank" rel="noreferrer">Repo</a>
-            <a class="btn" href="#" target="_blank" rel="noreferrer">Demo</a>
+            <a class="btn" href="https://github.com/skdivyan177/Trail-App" target="_blank" rel="noreferrer">GitHub Repo</a>
+          </div>
+        </article>
+
+        <article class="card item">
+          <h3>Document Repository Platform</h3>
+          <div class="meta">Jun 2026</div>
+          <div class="tags">
+            <span class="tag">Python</span><span class="tag">Flask</span><span class="tag">SQLite</span><span class="tag">PyPDF</span>
+          </div>
+          <ul>
+            <li>Developed a Flask-based document platform supporting file upload, metadata extraction, search, retrieval, and download through REST API endpoints with indexed SQLite storage.</li>
+            <li>Automated PDF processing using PyPDF and designed, tested, and documented APIs for document management workflows.</li>
+          </ul>
+          <div class="row" style="margin-top:12px;">
+            <a class="btn" href="https://github.com/skdivyan177/Document-Repository-Platform" target="_blank" rel="noreferrer">GitHub Repo</a>
+          </div>
+        </article>
+
+        <article class="card item">
+          <h3>DailyStockValues — Active Stocks Dashboard</h3>
+          <div class="meta">Jul 2025</div>
+          <div class="tags">
+            <span class="tag">Python</span><span class="tag">Selenium</span><span class="tag">Tkinter</span><span class="tag">Web Scraping</span>
+          </div>
+          <ul>
+            <li>Built a live web-scraping app pulling the top 5 most active stocks from Yahoo Finance with an auto-refresh UI — from concept to working tool in one week.</li>
+            <li>Automated table parsing and rendered structured results in a refreshable Tkinter GUI.</li>
+          </ul>
+          <div class="row" style="margin-top:12px;">
+            <a class="btn" href="https://github.com/skdivyan177/DailyStockValues" target="_blank" rel="noreferrer">GitHub Repo</a>
           </div>
         </article>
 
@@ -254,74 +310,114 @@
             <span class="tag">React + Vite</span><span class="tag">TypeScript</span><span class="tag">Tailwind</span>
           </div>
           <ul>
-            <li>Interactive multi-step UI that matches users to games based on selected genres + preferences.</li>
-            <li>Designed a clean, responsive flow emphasizing user-centered navigation.</li>
+            <li>Interactive multi-step UI that matches users to games based on selected genres and preferences.</li>
+            <li>Designed a clean, responsive flow emphasizing user-centered navigation and preference matching.</li>
           </ul>
           <div class="row" style="margin-top:12px;">
-            <a class="btn" href="#" target="_blank" rel="noreferrer">Repo</a>
-            <a class="btn" href="#" target="_blank" rel="noreferrer">Demo</a>
+            <a class="btn" href="https://github.com/skdivyan177/GameRecommender" target="_blank" rel="noreferrer">GitHub Repo</a>
           </div>
         </article>
 
-        <article class="card item">
-          <h3>DailyStockValues — Active Stocks Dashboard</h3>
-          <div class="meta">Jul 2025</div>
-          <div class="tags">
-            <span class="tag">Python</span><span class="tag">Selenium</span><span class="tag">Tkinter</span><span class="tag">Scraping</span>
-          </div>
-          <ul>
-            <li>Desktop app scraping top 5 most active stocks in real time and rendering results in a refreshable GUI.</li>
-            <li>Automated table parsing from Yahoo Finance and displayed structured outputs.</li>
-          </ul>
-          <div class="row" style="margin-top:12px;">
-            <a class="btn" href="#" target="_blank" rel="noreferrer">Repo</a>
-          </div>
-        </article>
       </div>
     </section>
 
+    <!-- EXPERIENCE -->
     <section id="experience">
       <h2 class="title"><span class="bar"></span>Experience</h2>
       <div class="grid">
+
         <article class="card item" style="grid-column: span 12;">
-          <h3>Software Engineering Intern — BetterBrain.AI (Remote)</h3>
-          <div class="meta">Sep 2025 – Nov 2025 • LLMs • Python • OCR</div>
+          <h3>Software Engineering Intern — BetterBrain.AI <span style="font-weight:400;font-size:14px;">(Remote)</span></h3>
+          <div class="meta">Sep 2025 – Nov 2025 • LLMs • Python • OCR • AI Workflows</div>
           <ul>
-            <li>Built a private-equity one-pager generator using LLMs + Python OCR to turn raw inputs into investor-ready summaries.</li>
-            <li>Collaborated directly with CEO to translate ambiguous agent requirements into concrete implementations.</li>
+            <li>Built a private-equity focused application using LLMs, Python, and Python OCR, transforming raw company inputs and documents into structured investor-ready summaries and AI-driven workflows.</li>
+            <li>Collaborated directly with the CEO to translate ambiguous AI-agent requirements into concrete implementations and optimized workflow design.</li>
+            <li>Iterated on outputs, evaluated model behavior, and improved system reliability based on stakeholder feedback.</li>
           </ul>
         </article>
 
         <article class="card item">
-          <h3>Undergraduate Teaching Assistant — VT (CS 2506)</h3>
-          <div class="meta">Jan 2025 – May 2025</div>
+          <h3>Undergraduate Teaching Assistant — VT CS</h3>
+          <div class="meta">Jan 2025 – May 2026 • 2 Semesters</div>
           <ul>
-            <li>Supported students in system-level programming concepts and held weekly office hours.</li>
+            <li>Supported CS 2506: Intro to Computer Organization II, focusing on system-level programming concepts.</li>
+            <li>Guided 100+ students through C, x86 Assembly, and memory management via weekly office hours and Piazza.</li>
           </ul>
         </article>
 
         <article class="card item">
-          <h3>Vice President — Page-by-Page Book Club (VT)</h3>
-          <div class="meta">Aug 2025 – Present</div>
+          <h3>Crowd Computing Contributor — Science United</h3>
+          <div class="meta">Jun 2020 – Present • BOINC</div>
           <ul>
-            <li>Social media + announcements (Discord/Instagram), helps plan monthly books and meetings.</li>
+            <li>Donated 1,300+ CPU and GPU hours across astronomy, physics, and math/CS research since 2020.</li>
+            <li>Sustained six-year contribution to NSF-backed distributed research computing via the Science United platform.</li>
           </ul>
         </article>
+
       </div>
     </section>
 
+    <!-- SKILLS -->
     <section id="skills">
       <h2 class="title"><span class="bar"></span>Skills</h2>
-      <div class="card skills">
-        <span class="skill">Java</span><span class="skill">Python</span><span class="skill">C/C++</span><span class="skill">SQL</span><span class="skill">JavaScript</span><span class="skill">Kotlin</span>
-        <span class="skill">React</span><span class="skill">Next.js</span><span class="skill">Node.js</span><span class="skill">MongoDB</span><span class="skill">Docker</span><span class="skill">Git/GitHub</span>
-        <span class="skill">AWS</span><span class="skill">Azure</span><span class="skill">GCP</span><span class="skill">NumPy/Pandas</span>
+      <div class="card" style="padding: 18px;">
+        <div class="skill-group">
+          <div class="skill-label">Languages</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <span class="skill">Python</span><span class="skill">Java</span><span class="skill">C/C++</span><span class="skill">JavaScript</span><span class="skill">SQL</span><span class="skill">HTML/CSS</span><span class="skill">Kotlin</span><span class="skill">Assembly</span><span class="skill">MATLAB</span>
+          </div>
+        </div>
+        <div class="skill-group" style="margin-top:14px;">
+          <div class="skill-label">Frameworks & Libraries</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <span class="skill">React.js</span><span class="skill">Node.js</span><span class="skill">Express.js</span><span class="skill">Flask</span><span class="skill">Tailwind CSS</span><span class="skill">NumPy</span><span class="skill">Pandas</span><span class="skill">Scikit-Learn</span><span class="skill">Hugging Face</span>
+          </div>
+        </div>
+        <div class="skill-group" style="margin-top:14px;">
+          <div class="skill-label">AI / ML</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <span class="skill">LLM Workflows</span><span class="skill">Claude API</span><span class="skill">Model Evaluation</span><span class="skill">Prompt Engineering</span>
+          </div>
+        </div>
+        <div class="skill-group" style="margin-top:14px;">
+          <div class="skill-label">Data & Databases</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <span class="skill">PostgreSQL</span><span class="skill">MySQL</span><span class="skill">SQLite</span><span class="skill">MongoDB</span><span class="skill">Firebase</span><span class="skill">Databricks</span>
+          </div>
+        </div>
+        <div class="skill-group" style="margin-top:14px;">
+          <div class="skill-label">Cloud & DevOps</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <span class="skill">AWS (IAM, EC2, S3, Lambda)</span><span class="skill">Microsoft Azure</span><span class="skill">Google Cloud</span><span class="skill">Docker</span><span class="skill">Git/GitHub</span><span class="skill">Linux</span><span class="skill">Bash</span><span class="skill">Railway</span>
+          </div>
+        </div>
+        <div class="skill-group" style="margin-top:14px;">
+          <div class="skill-label">Tools</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <span class="skill">REST APIs</span><span class="skill">Kafka</span><span class="skill">Selenium</span><span class="skill">Postman</span><span class="skill">Jupyter</span>
+          </div>
+        </div>
+        <p style="margin:14px 0 0;color:var(--muted2);font-size:12px;">
+          Certifications: AWS Certified Cloud Practitioner (course completion) • Microsoft Foundry Agent Service • Anthropic Academy: AI Fluency, Claude 101
+        </p>
       </div>
-      <p style="margin:10px 2px 0;color:var(--muted2);font-size:12px;">
-        Certifications: AWS Cloud Practitioner (course completion) • Microsoft Foundry Agent Service
-      </p>
     </section>
 
+    <!-- VOLUNTEERING -->
+    <section id="volunteering">
+      <h2 class="title"><span class="bar"></span>Volunteering & Extracurricular</h2>
+      <div class="card" style="padding: 18px;">
+        <ul style="margin:0; color:var(--muted); line-height:1.8;">
+          <li>Vice President of Page-by-Page Book Club at Virginia Tech — managed Discord and Instagram, coordinated monthly book selections, and occasionally led group discussions.</li>
+          <li>Running club member at GMU and Virginia Tech; completed a virtual marathon supporting the Esophageal Cancer Institute along with multiple 5K, 7K, and 10K races.</li>
+          <li>Volunteer peer tutor on Brainly; crowd computing contributor with BOINC / Science United since 2020 (1,300+ CPU/GPU hours donated to astronomy, physics, and math research).</li>
+          <li>Participated in river cleanup activities on George Mason campus; served as chairperson of GMU student residential voice.</li>
+          <li>Chess.com player (~1200 rating) and Rubik's Cube enthusiast.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
     <section id="contact">
       <h2 class="title"><span class="bar"></span>Contact</h2>
       <div class="card" style="padding:16px;">
